@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Travelia plans thoughtful, beautifully paced journeys to Switzerland, Bali, Paris, the Maldives, Turkey, Italy and beyond.">
+  <meta name="theme-color" content="#0b3040">
+  <title>Travelia | Thoughtful journeys, beautifully planned</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="css/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="css/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Travelia home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="19" fill="currentColor" opacity=".1"/>
+            <path d="M7 23c4.3-3 8.7-3 13 0s8.7 3 13 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M9 28c3.6-2.2 7.3-2.2 11 0s7.4 2.2 11 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+            <circle cx="20" cy="14" r="5" fill="#c89b5a"/>
+          </svg>
+        </span>
+        <span class="brand-name">travelia<span class="brand-dot">.</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+        <span class="sr-only" data-nav-label>Open menu</span>
+        <span class="nav-toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation" data-nav>
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="#destinations">Destinations</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn-primary nav-cta" href="contact.html">Start planning</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-media" src="images/hero.jpg" alt="A wooden boat gliding across a turquoise alpine lake toward towering mountains" width="2000" height="1333" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-light">Small-group journeys and private escapes</p>
+          <h1 id="hero-title">Explore the world with us.</h1>
+          <p class="hero-text">We design thoughtful trips for people who would rather feel a place than simply see it. Less rushing, more room for the moments you will remember.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#destinations">
+              Explore destinations
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-outline-light" href="contact.html">Plan a custom trip</a>
+          </div>
+        </div>
+
+        <aside class="hero-picker" aria-labelledby="finder-title">
+          <p class="picker-kicker">Start with a place</p>
+          <h2 id="finder-title">Where would you like to wake up?</h2>
+          <form class="trip-finder" data-trip-finder>
+            <label for="hero-destination">Choose a destination</label>
+            <div class="finder-row">
+              <select id="hero-destination" name="destination">
+                <option value="any">I am open to anywhere</option>
+                <option value="switzerland">Switzerland</option>
+                <option value="bali">Bali</option>
+                <option value="paris">Paris</option>
+                <option value="maldives">Maldives</option>
+                <option value="turkey">Turkey</option>
+                <option value="italy">Italy</option>
+              </select>
+              <button class="btn btn-primary" type="submit">Find a journey</button>
+            </div>
+            <p class="finder-note">Prefer to talk it through? <a href="contact.html">Tell us what you have in mind</a>.</p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="Why travelers choose Travelia">
+      <div class="container proof-row">
+        <p class="proof-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span><strong>4.9 / 5</strong> from 2,400+ travelers</span>
+        </p>
+        <p class="proof-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M12 3c2.2 2.5 3.3 5.5 3.3 9S14.2 18.5 12 21c-2.2-2.5-3.3-5.5-3.3-9S9.8 5.5 12 3Z" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span><strong>48 countries</strong>, one thoughtful team</span>
+        </p>
+        <p class="proof-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-3.5 7-10V5.5L12 3 5 5.5V11c0 6.5 7 10 7 10Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 11 2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><strong>24/7 support</strong> while you are away</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section destinations" id="destinations" aria-labelledby="destinations-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Places we know by heart</p>
+            <h2 id="destinations-title">Six places to start with.</h2>
+          </div>
+          <p>Each journey is built around your pace, your interests and the little details that make a place feel yours. Choose a starting point and we will take it from there.</p>
+        </div>
+
+        <div class="filter-status" data-filter-status role="status" aria-live="polite" hidden>
+          <p data-filter-text>Showing all destinations.</p>
+          <button class="text-button" type="button" data-clear-filter>Show all destinations</button>
+        </div>
+
+        <div class="destination-grid" data-destination-grid>
+          <a class="destination-card" href="contact.html?subject=Plan%20a%20trip%20to%20Switzerland" data-destination="switzerland" aria-haspopup="dialog">
+            <div class="card-media">
+              <img src="images/switzerland.jpg" alt="Snow-capped Swiss Alps rising above green meadows and a still mountain lake" width="1100" height="733" loading="lazy" decoding="async">
+              <span class="card-badge">7 days</span>
+            </div>
+            <div class="card-body">
+              <p class="card-region">Central Europe</p>
+              <h3>Switzerland</h3>
+              <p>Slow mornings in alpine villages, lake walks and train windows full of mountains.</p>
+              <div class="card-foot">
+                <span>From <strong>$1,890</strong></span>
+                <span class="card-link">View journey
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <a class="destination-card" href="contact.html?subject=Plan%20a%20trip%20to%20Bali" data-destination="bali" aria-haspopup="dialog">
+            <div class="card-media">
+              <img src="images/bali.jpg" alt="A Balinese water temple reflected in a calm lake with misty mountains behind" width="1100" height="1460" loading="lazy" decoding="async">
+              <span class="card-badge">9 days</span>
+            </div>
+            <div class="card-body">
+              <p class="card-region">Indonesia</p>
+              <h3>Bali</h3>
+              <p>Rice terraces, temple mornings and a quiet stretch of coast to come back to.</p>
+              <div class="card-foot">
+                <span>From <strong>$1,640</strong></span>
+                <span class="card-link">View journey
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <a class="destination-card" href="contact.html?subject=Plan%20a%20trip%20to%20Paris" data-destination="paris" aria-haspopup="dialog">
+            <div class="card-media">
+              <img src="images/paris.jpg" alt="The Eiffel Tower rising above the River Seine at sunset in Paris" width="1100" height="731" loading="lazy" decoding="async">
+              <span class="card-badge">5 days</span>
+            </div>
+            <div class="card-body">
+              <p class="card-region">France</p>
+              <h3>Paris</h3>
+              <p>Neighborhood bakeries, long museum afternoons and an evening walk along the Seine.</p>
+              <div class="card-foot">
+                <span>From <strong>$1,280</strong></span>
+                <span class="card-link">View journey
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <a class="destination-card" href="contact.html?subject=Plan%20a%20trip%20to%20the%20Maldives" data-destination="maldives" aria-haspopup="dialog">
+            <div class="card-media">
+              <img src="images/maldives.jpg" alt="Aerial view of overwater villas in a bright turquoise lagoon in the Maldives" width="1100" height="1375" loading="lazy" decoding="async">
+              <span class="card-badge">7 days</span>
+            </div>
+            <div class="card-body">
+              <p class="card-region">Indian Ocean</p>
+              <h3>Maldives</h3>
+              <p>Barefoot days, warm water and a private villa with nowhere else to be.</p>
+              <div class="card-foot">
+                <span>From <strong>$2,760</strong></span>
+                <span class="card-link">View journey
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <a class="destination-card" href="contact.html?subject=Plan%20a%20trip%20to%20Turkey" data-destination="turkey" aria-haspopup="dialog">
+            <div class="card-media">
+              <img src="images/turkey.jpg" alt="Galata Tower and the rooftops of Istanbul with birds crossing a golden evening sky" width="1100" height="733" loading="lazy" decoding="async">
+              <span class="card-badge">8 days</span>
+            </div>
+            <div class="card-body">
+              <p class="card-region">Türkiye</p>
+              <h3>Turkey</h3>
+              <p>Istanbul mornings, Cappadocia skies and a table that always has room for one more.</p>
+              <div class="card-foot">
+                <span>From <strong>$1,520</strong></span>
+                <span class="card-link">View journey
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <a class="destination-card" href="contact.html?subject=Plan%20a%20trip%20to%20Italy" data-destination="italy" aria-haspopup="dialog">
+            <div class="card-media">
+              <img src="images/italy.jpg" alt="The colorful cliffside village of Manarola on the Italian Riviera" width="1100" height="1656" loading="lazy" decoding="async">
+              <span class="card-badge">10 days</span>
+            </div>
+            <div class="card-body">
+              <p class="card-region">Southern Europe</p>
+              <h3>Italy</h3>
+              <p>Coastal villages, hilltop dinners and just enough time to get gloriously lost.</p>
+              <div class="card-foot">
+                <span>From <strong>$1,960</strong></span>
+                <span class="card-link">View journey
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section packages" id="packages" aria-labelledby="packages-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Signature journeys</p>
+            <h2 id="packages-title">Trips we would take ourselves.</h2>
+          </div>
+          <p>Our most-loved itineraries, with room to make them yours. Every departure is capped at twelve travelers unless you would rather have the trip all to yourselves.</p>
+        </div>
+
+        <div class="package-grid">
+          <article class="package-card">
+            <div class="package-media">
+              <img src="images/switzerland.jpg" alt="Snow-capped Swiss mountains above a green valley" width="1100" height="733" loading="lazy" decoding="async">
+              <span class="package-tag">Most loved</span>
+            </div>
+            <div class="package-body">
+              <p class="package-kicker">Switzerland &amp; Italy</p>
+              <h3>The Alpine Slow Lane</h3>
+              <p>Eight days of lake boats, mountain railways and long lunches in villages where the postcard view is simply the window.</p>
+              <ul class="package-facts">
+                <li>8 days</li>
+                <li>Small group</li>
+                <li>June to September</li>
+              </ul>
+              <div class="package-foot">
+                <p class="package-price">From <strong>$2,480</strong></p>
+                <button class="text-button" type="button" data-package="alpine" aria-label="View itinerary for The Alpine Slow Lane">View itinerary</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="package-card">
+            <div class="package-media">
+              <img src="images/greece.jpg" alt="Whitewashed steps leading down to the blue Aegean Sea in Santorini, Greece" width="1100" height="1650" loading="lazy" decoding="async">
+              <span class="package-tag">New for 2027</span>
+            </div>
+            <div class="package-body">
+              <p class="package-kicker">Greece</p>
+              <h3>Aegean in No Hurry</h3>
+              <p>Six unhurried days between two islands, with a private boat afternoon and enough free time to find your own favorite taverna.</p>
+              <ul class="package-facts">
+                <li>6 days</li>
+                <li>Private trip</li>
+                <li>May to October</li>
+              </ul>
+              <div class="package-foot">
+                <p class="package-price">From <strong>$1,760</strong></p>
+                <button class="text-button" type="button" data-package="aegean" aria-label="View itinerary for Aegean in No Hurry">View itinerary</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="package-card">
+            <div class="package-media">
+              <img src="images/iceland.jpg" alt="Vestrahorn mountain reflected on a black sand beach in Iceland" width="1100" height="733" loading="lazy" decoding="async">
+              <span class="package-tag">Small group</span>
+            </div>
+            <div class="package-body">
+              <p class="package-kicker">Iceland</p>
+              <h3>Fire, Ice &amp; Quiet</h3>
+              <p>Seven days along the south coast, with glacier walks, hot springs and evenings spent waiting for the sky to put on a show.</p>
+              <ul class="package-facts">
+                <li>7 days</li>
+                <li>Small group</li>
+                <li>September to March</li>
+              </ul>
+              <div class="package-foot">
+                <p class="package-price">From <strong>$2,950</strong></p>
+                <button class="text-button" type="button" data-package="iceland" aria-label="View itinerary for Fire, Ice and Quiet">View itinerary</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why-us" aria-labelledby="why-title">
+      <div class="container feature-split">
+        <div class="feature-visual">
+          <img class="feature-main" src="images/planning.jpg" alt="A travel planning flat lay with a map, camera, notebook and day bag" width="1200" height="948" loading="lazy" decoding="async">
+          <img class="feature-accent" src="images/about-travelers.jpg" alt="A group of friends sitting arm in arm looking out over the sea" width="1200" height="675" loading="lazy" decoding="async">
+          <div class="feature-badge">
+            <strong>96%</strong>
+            <span>of our travelers would book with us again</span>
+          </div>
+        </div>
+
+        <div class="feature-copy">
+          <p class="eyebrow">Why Travelia</p>
+          <h2 id="why-title">Good travel feels effortless. Getting there should not feel like work.</h2>
+          <p class="feature-intro">You bring the curiosity. We bring the route, the right rooms, the trusted local contacts and a plan that leaves room to wander.</p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 19v-6a8 8 0 0 1 16 0v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 19h4v-5H4v5Zm12 0h4v-5h-4v5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <div>
+                <h3>Real people, not a call queue</h3>
+                <p>One travel designer looks after your trip from the first idea to the flight home.</p>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-3.5 7-10V5.5L12 3 5 5.5V11c0 6.5 7 10 7 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 11 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <h3>Plans that hold up</h3>
+                <p>We check the small print, the transfer times and the weather so you do not have to.</p>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-3.5 7-10V5.5L12 3 5 5.5V11c0 6.5 7 10 7 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <div>
+                <h3>Local knowledge, shared generously</h3>
+                <p>Our guides and partners live where they work, so the recommendations are never generic.</p>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 19c2.5-1.5 3.5-4 3.5-7.5C8.5 7 10.5 4.5 14 4c-1 3 .5 5 3 6.5 1.8 1.1 2.5 2.7 2.5 4.5 0 3-2.5 5-6 5-2.8 0-5.5-1.2-8.5-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 20c1.5-2.5 3-4 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <div>
+                <h3>A lighter footprint</h3>
+                <p>Fewer flights, longer stays and locally owned places are built into the way we plan.</p>
+              </div>
+            </li>
+          </ul>
+
+          <a class="btn btn-outline" href="about.html">Meet the team</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">What we take care of</p>
+            <h2 id="services-title">One team for the whole journey.</h2>
+          </div>
+          <p>From the first “what if” to the last transfer, we handle the moving parts so you can stay in the moment.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v16H6.5A2.5 2.5 0 0 1 4 17.5v-11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 8h16M8 12h6M8 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Tailored itineraries</h3>
+            <p>A route built around your interests, not a fixed coach schedule. Want three days in one place? We will make it work.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 20V9l9-5 9 5v11" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 20v-6h10v6M9 10h.01M15 10h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Handpicked stays</h3>
+            <p>Boutique hotels, family-run guesthouses and the occasional splurge. Every place has been visited, not just vetted online.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4.2 3.5-6.5 8-6.5s7.2 2.3 8 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Local guides</h3>
+            <p>Historians, cooks, climbers and storytellers who make a place legible in a way a guidebook never can.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 13h18M5 13V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m8 6 1.5-2h5L16 6M6 13v5h12v-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.5" cy="17" r="1" fill="currentColor"/><circle cx="15.5" cy="17" r="1" fill="currentColor"/></svg>
+            </span>
+            <h3>Seamless logistics</h3>
+            <p>Private transfers, timed tickets and a real person on call. The unglamorous work that makes a trip feel calm.</p>
+          </article>
+        </div>
+
+        <ul class="highlight-strip" aria-label="Travel highlights">
+          <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Flexible dates</li>
+          <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Private transfers</li>
+          <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Carbon-conscious choices</li>
+          <li><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>24/7 in-trip support</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="quote-section" aria-labelledby="quote-title">
+      <div class="container quote-inner">
+        <p class="eyebrow eyebrow-light" id="quote-title">A note from the road</p>
+        <blockquote>
+          “Travelia turned a vague idea about seeing the Alps into the best two weeks of our year. Every detail felt considered, and nothing felt rushed.”
+        </blockquote>
+        <div class="quote-author">
+          <span class="quote-avatar" aria-hidden="true">MD</span>
+          <p><strong>Maya &amp; Daniel</strong><span>Switzerland, September 2025</span></p>
+          <span class="quote-rating" role="img" aria-label="5 out of 5 stars">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <div>
+          <p class="eyebrow">Ready when you are</p>
+          <h2 id="cta-title">Let us make your next trip the one you keep talking about.</h2>
+        </div>
+        <a class="btn btn-primary" href="contact.html">Start planning</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="index.html" aria-label="Travelia home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="19" fill="currentColor" opacity=".1"/>
+              <path d="M7 23c4.3-3 8.7-3 13 0s8.7 3 13 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M9 28c3.6-2.2 7.3-2.2 11 0s7.4 2.2 11 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+              <circle cx="20" cy="14" r="5" fill="#c89b5a"/>
+            </svg>
+          </span>
+          <span class="brand-name">travelia<span class="brand-dot">.</span></span>
+        </a>
+        <p>Thoughtful journeys for curious people. We plan the details so you can be present for the good parts.</p>
+        <div class="footer-socials" role="group" aria-label="Social media">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Travelia on Instagram">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Travelia on Pinterest">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 16.5 13 7.8M9.5 13.5c-.4-1.4.1-3 1.2-4.1 1.2-1.2 3.3-1.2 4.2.3 1 1.7.1 4.1-1.7 4.5-1 .2-1.9-.4-2.2-1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Travelia on Facebook">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 21v-7h2.5l.5-3H14V9c0-.9.3-1.5 1.6-1.5H17V4.8c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2V11H8v3h2.5v7H14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-column" aria-label="Explore">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html#destinations">Destinations</a></li>
+          <li><a href="index.html#packages">Signature journeys</a></li>
+          <li><a href="index.html#services">Travel services</a></li>
+          <li><a href="about.html">Our story</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-column" aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="about.html">About Travelia</a></li>
+          <li><a href="about.html#values">Our values</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+          <li><a href="contact.html#faq">Good to know</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-column footer-contact">
+        <h2>Say hello</h2>
+        <address>
+          <p>18 Harbour Lane<br>Bristol BS1 4QF, United Kingdom</p>
+          <p><a href="tel:+441179460218">+44&nbsp;(0)117&nbsp;946&nbsp;0218</a></p>
+          <p><a href="mailto:hello@travelia.co.uk">hello@travelia.co.uk</a></p>
+        </address>
+        <p class="footer-hours">Monday to Friday, 9am–6pm<br>Saturday, 10am–2pm</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span data-year>2026</span> Travelia. All rights reserved.</p>
+      <p>Made for slow mornings and long ways around.</p>
+    </div>
+  </footer>
+
+  <dialog class="trip-dialog" id="trip-dialog" aria-labelledby="trip-dialog-title">
+    <div class="dialog-panel">
+      <button class="dialog-close" type="button" aria-label="Close journey details" data-dialog-close>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="dialog-media">
+        <img id="trip-dialog-image" src="images/switzerland.jpg" alt="" width="1100" height="733">
+      </div>
+      <div class="dialog-content">
+        <p class="eyebrow" id="trip-dialog-type">Destination</p>
+        <h2 id="trip-dialog-title">Switzerland</h2>
+        <p class="dialog-description" id="trip-dialog-description"></p>
+        <dl class="dialog-facts">
+          <div><dt>Duration</dt><dd id="trip-dialog-duration"></dd></div>
+          <div><dt>Best time</dt><dd id="trip-dialog-best"></dd></div>
+          <div><dt>Style</dt><dd id="trip-dialog-style"></dd></div>
+        </dl>
+        <h3>Journey highlights</h3>
+        <ul class="dialog-highlights" id="trip-dialog-highlights"></ul>
+        <div class="dialog-footer">
+          <p class="dialog-price" id="trip-dialog-price"></p>
+          <a class="btn btn-primary" id="trip-dialog-plan" href="contact.html">Plan this trip</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
