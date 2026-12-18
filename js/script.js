@@ -431,6 +431,173 @@
     });
   }
 
+  /* Circular image preview ------------------------------------------------ */
+
+  const imagePreview = (() => {
+    const preview = document.createElement("dialog");
+
+    if (typeof preview.showModal !== "function") return null;
+
+    preview.className = "image-preview-dialog";
+    preview.id = "image-preview";
+    preview.setAttribute("aria-label", "Image preview");
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "image-preview-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+
+    const closeButton = document.createElement("button");
+    closeButton.className = "image-preview-close";
+    closeButton.type = "button";
+    closeButton.setAttribute("aria-label", "Close image preview");
+    closeButton.innerHTML =
+      '<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+    const figure = document.createElement("figure");
+    figure.className = "image-preview-figure";
+
+    const image = document.createElement("img");
+    image.className = "image-preview-image";
+    image.alt = "";
+    image.decoding = "async";
+
+    figure.append(image);
+    preview.append(backdrop, closeButton, figure);
+    document.body.append(preview);
+
+    return { preview, backdrop, closeButton, image };
+  })();
+
+  if (imagePreview) {
+    const { preview, backdrop, closeButton, image } = imagePreview;
+    const PREVIEW_CLOSE_MS = 240;
+    let closeTimer = 0;
+
+    const finishClose = () => {
+      window.clearTimeout(closeTimer);
+      closeTimer = 0;
+      preview.classList.remove("is-open", "is-closing");
+      document.body.classList.remove("image-preview-open");
+      if (preview.open) preview.close();
+      image.removeAttribute("src");
+      image.alt = "";
+    };
+
+    const closePreview = () => {
+      if (!preview.open || preview.classList.contains("is-closing")) return;
+
+      preview.classList.remove("is-open");
+      preview.classList.add("is-closing");
+
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(
+        finishClose,
+        prefersReducedMotion.matches ? 0 : PREVIEW_CLOSE_MS
+      );
+    };
+
+    const openPreview = (sourceImage) => {
+      const src = sourceImage.currentSrc || sourceImage.src;
+      if (!src) return;
+
+      window.clearTimeout(closeTimer);
+      closeTimer = 0;
+
+      const alt = sourceImage.alt || "";
+      image.src = src;
+      image.alt = alt;
+      preview.setAttribute(
+        "aria-label",
+        alt ? `Image preview: ${alt}` : "Image preview"
+      );
+
+      preview.classList.remove("is-open", "is-closing");
+      if (!preview.open) preview.showModal();
+      /* Restart the entrance animation when switching images quickly. */
+      void preview.offsetWidth;
+      preview.classList.add("is-open");
+      document.body.classList.add("image-preview-open");
+      closeButton.focus({ preventScroll: true });
+    };
+
+    /* Capture phase lets card images open the preview without following the
+       parent link or opening the journey dialog underneath. */
+    document.addEventListener(
+      "click",
+      (event) => {
+        if (!(event.target instanceof Element)) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (document.body.classList.contains("nav-open")) return;
+
+        const targetImage = event.target.closest("img");
+        if (targetImage) {
+          if (targetImage.closest(".image-preview-dialog")) return;
+
+          if (targetImage.complete && targetImage.naturalWidth === 0) return;
+
+          event.preventDefault();
+          event.stopPropagation();
+          openPreview(targetImage);
+          return;
+        }
+
+        /* Hero photos sit behind layout layers, so clicking their visible
+           background area opens the same circular preview. */
+        const hero = event.target.closest(".hero, .contact-hero");
+        if (!hero) return;
+
+        const isHeroBackdrop =
+          event.target === hero ||
+          event.target.classList.contains("hero-shade") ||
+          event.target.classList.contains("contact-hero-shade") ||
+          event.target.classList.contains("hero-inner") ||
+          event.target.classList.contains("contact-hero-inner");
+
+        if (!isHeroBackdrop) return;
+
+        const heroImage = hero.querySelector("img");
+        if (!heroImage) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+        openPreview(heroImage);
+      },
+      true
+    );
+
+    preview.addEventListener("click", (event) => {
+      if (event.target === preview || event.target === backdrop) {
+        closePreview();
+      }
+    });
+
+    closeButton.addEventListener("click", closePreview);
+
+    preview.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closePreview();
+    });
+
+    preview.addEventListener("close", () => {
+      window.clearTimeout(closeTimer);
+      closeTimer = 0;
+      preview.classList.remove("is-open", "is-closing");
+      document.body.classList.remove("image-preview-open");
+      image.removeAttribute("src");
+      image.alt = "";
+    });
+
+    document.querySelectorAll("img").forEach((img) => {
+      if (!img.closest(".image-preview-dialog")) {
+        img.classList.add("is-previewable");
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      window.clearTimeout(closeTimer);
+    });
+  }
+
   /* Contact form ---------------------------------------------------------- */
 
   const form = document.querySelector("#contact-form");
